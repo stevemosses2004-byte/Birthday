@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff1f6"><meta name="description" content="A little birthday wonderland made with love for Jabrin Shifa.">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Jabrin Shifa's Birthday Wonderland 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="app.min.css"><link rel="stylesheet" href="v28.css">
+<script src="app.min.js" defer></script><script src="v28.js" defer></script>
+</head>
+<body>
+<div class="floaties" aria-hidden="true"><span>♡</span><span>✿</span><span>☆</span><span>୨୧</span><span>♡</span></div>
+<nav class="nav"><a class="logo" href="#top">shifa's wonderland <span>୨୧</span></a><div class="nav-links"><a href="#cake">Cake</a><a href="#surprise">Gifts</a><a href="#letter">Letter</a><a href="#balloons">Balloons</a></div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy"><div class="pill">🎀 TODAY IS ALL ABOUT YOU 🎀</div><h1>Happy Birthday<br><span class="name">Jabrin Shifa!</span></h1>
+    <p class="lead">To my favourite human and forever partner-in-crime — today, your own little wonderland is waiting for you!</p>
+    <a class="button" href="#cake">Start the magic <span>✧</span></a><p class="tiny">a tiny website for a very special best friend ♡</p>
+  </div>
+  <div class="hero-scene"><div class="portrait"><div class="portrait-inner"><img decoding="async" class="hero-photo" src="assets/shifa.jpg" alt="Jabrin Shifa" onload="this.closest('.portrait').classList.add('has-photo')" onerror="this.style.display='none'"><b>📷<br>Add your favourite photo</b></div></div></div>
+</header>
+<section class="ticker"><span>BEST FRIEND ENERGY</span> ✦ <span>BIG DREAMS</span> ✦ <span>MORE GIGGLES</span> ✦ <span>FOREVER MEMORIES</span> ✦</section>
+
+<section class="section" id="memories"><div class="heading"><span class="mini-label">OUR LITTLE UNIVERSE</span><h2>Bestie moments <em>♡</em></h2><p>Little moments, giant memories. Tap a photo to see it up close.</p></div>
+  <div class="memory-grid gallery-grid">
+    <button class="memory pink gallery-photo" data-full="assets/memory1.jpg" aria-label="Open memory photo one"><div class="memory-photo"><img decoding="async" src="assets/memory1.jpg" alt="Friendship memory one" onerror="this.parentElement.classList.add('empty-photo');this.remove()"><span>📸</span><small>ADD PHOTO 01</small></div><h3>Our silly selfies</h3><p>Proof that we are professionally unserious.</p></button>
+    <button class="memory lilac gallery-photo" data-full="assets/memory2.jpg" aria-label="Open memory photo two"><div class="memory-photo"><img decoding="async" src="assets/memory2.jpg" alt="Friendship memory two" onerror="this.parentElement.classList.add('empty-photo');this.remove()"><span>🍓</span><small>ADD PHOTO 02</small></div><h3>The happy days</h3><p>Little moments, giant memories.</p></button>
+    <button class="memory yellow gallery-photo" data-full="assets/memory3.jpg" aria-label="Open memory photo three"><div class="memory-photo"><img decoding="async" src="assets/memory3.jpg" alt="Friendship memory three" onerror="this.parentElement.classList.add('empty-photo');this.remove()"><span>🌷</span><small>ADD PHOTO 03</small></div><h3>More adventures</h3><p>Our next chapter is going to be so good.</p></button>
+    <button class="memory pink gallery-photo" data-full="assets/memory4.jpg" aria-label="Open memory photo four"><div class="memory-photo"><img decoding="async" src="assets/memory4.jpg" alt="Friendship memory four" onerror="this.parentElement.classList.add('empty-photo');this.remove()"><span>✨</span><small>ADD PHOTO 04</small></div><h3>Little celebrations</h3><p>Every ordinary day is brighter together.</p></button>
+    <button class="memory lilac gallery-photo" data-full="assets/memory5.jpg" aria-label="Open memory photo five"><div class="memory-photo"><img decoding="async" src="assets/memory5.jpg" alt="Friendship memory five" onerror="this.parentElement.classList.add('empty-photo');this.remove()"><span>🌸</span><small>ADD PHOTO 05</small></div><h3>Favourite snapshots</h3><p>Moments worth keeping forever.</p></button>
+    <button class="memory yellow gallery-photo" data-full="assets/memory6.jpg" aria-label="Open memory photo six"><div class="memory-photo"><img decoding="async" src="assets/memory6.jpg" alt="Friendship memory six" onerror="this.parentElement.classList.add('empty-photo');this.remove()"><span>💗</span><small>ADD PHOTO 06</small></div><h3>To more memories</h3><p>The best ones are still ahead of us.</p></button>
+  </div>
+</section>
+
+<section class="section music-section" id="music"><div class="music-card"><div class="music-disc">♫</div><div class="music-copy"><span class="mini-label">A LITTLE BIRTHDAY SOUNDTRACK</span><h2>Press play, birthday girl! 🎵</h2><p>Put on your favourite song and let the celebration begin.</p><audio id="birthdayMusic" loop preload="none"><source src="assets/birthday-song.mp3" type="audio/mpeg">Your browser does not support audio.</audio><button class="button" id="musicButton" type="button">▶ Play birthday music</button><small id="musicStatus" aria-live="polite">Add your song as assets/birthday-song.mp3</small></div></div></section>
+
+<section class="game-section section" id="surprise"><div class="game-card"><span class="mini-label">A TINY BESTIE GAME</span><h2>Pick a mystery <em>gift!</em></h2><p>Choose one box, birthday girl. Something sweet is hiding inside…</p><div class="gift-row"><button class="gift" data-gift="0" aria-label="Mystery gift one">🎁<span>Gift 1</span></button><button class="gift" data-gift="1" aria-label="Mystery gift two">🎀<span>Gift 2</span></button><button class="gift" data-gift="2" aria-label="Mystery gift three">🧸<span>Gift 3</span></button></div><p class="gift-result">Tap any gift to unbox it ✨</p></div></section>
+
+<section class="section letter-section" id="letter"><div class="letter-wrap"><button class="envelope" id="openLetter" aria-expanded="false" aria-controls="secretLetter"><span>💌</span><b>Tap to open your little letter</b></button><div class="letter" id="secretLetter" hidden><div class="letter-top">✉ A NOTE FOR MY BESTIE ✉</div><h2>Dear Jabrin <em>Shifa,</em></h2><p>Happy birthday to one of the sweetest people in my life! I hope your day is full of laughter, lovely surprises, and all the things that make you smile.</p><p>Thank you for being my best friend, for the random laughs, the unforgettable memories, and for simply being you. I wish you courage for every dream, peace in every season, and happiness that stays long after today.</p><p>Never forget how special you are. Keep shining, keep smiling, and keep being wonderfully YOU. Here's to more memories, more adventures, and a friendship full of beautiful moments!</p><div class="sign">Your bestie, always <span>♡</span></div><div class="letter-stamp">BFF<br>FOREVER</div></div></div></section>
+
+<section class="section balloon-section"><div class="night"><canvas id="fx" aria-hidden="true"></canvas><h2>Balloon firecracker night 🎆</h2><p>Pop each balloon to light up the sky.</p><div id="blns"></div><p id="blnMsg" aria-live="polite"></p><button type="button" class="button" id="blnAgain" hidden>Bring new balloons 🎈</button></div></section>
+
+<section class="section wishes-section" id="wishes"><div class="game-card"><span class="mini-label">LEAVE A LITTLE LOVE</span><h2>Birthday wish <em>wall</em> 💗</h2><p>Write a sweet message for Shifa. Wishes stay saved on this device.</p><form id="wishForm" class="wish-form"><label for="wishName">Your name</label><input id="wishName" maxlength="35" placeholder="Your name" required><label for="wishText">Your birthday wish</label><textarea id="wishText" maxlength="220" rows="3" placeholder="Dear Shifa, wishing you..." required></textarea><button class="button" type="submit">Add my wish ♡</button></form><div class="wish-list" id="wishList" aria-live="polite"></div></div></section>
+
+<section class="finale"><div class="cake">🎂</div><h2>Make a wish, <em>Shifa!</em></h2><p>Blow out the candles and teddy will cut your cake.</p><button class="button" id="wishButton">Send birthday magic ✨</button><p class="footer">MADE WITH FRIENDSHIP, SPRINKLES & LOTS OF LOVE ♡</p></section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen memory photo" hidden><button class="lightbox-close" id="closeLightbox" aria-label="Close photo">×</button><img decoding="async" id="lightboxImage" alt="Selected friendship memory"></div>
+<div class="toast" id="toast" role="status"></div>
+</body></html>

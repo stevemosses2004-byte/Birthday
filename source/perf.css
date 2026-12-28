@@ -1,0 +1,8 @@
+.asleep *,.asleep *::before,.asleep *::after{animation-play-state:paused!important}
+.confetti,.tap-sparkle,.trail,.drift,.rain i{will-change:transform}
+.rain,.floaties{contain:strict}.floaties{position:fixed;inset:0;pointer-events:none}
+.gallery-grid .mem-item{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.lite .nav{backdrop-filter:none!important}
+.lite .pop .script{filter:none}
+.lite .rain i:nth-child(even){display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}.rain,.walker{display:none}}

@@ -1,0 +1,56 @@
+body{background:linear-gradient(180deg,#ffe3ef,#fff3bf,#d3f9d8,#d0ebff,#e5dbff,#ffdeeb)}
+h2{color:#d6336c}.button{background:linear-gradient(90deg,#f06595,#cc5de8,#5c7cfa,#f06595)!important;background-size:300%!important;color:#fff!important;animation:hue 6s linear infinite}
+.game-card,.music-card{border:5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#ff6b9d,#ffd43b,#69db7c,#4dabf7,#b197fc) border-box}
+.hero{position:relative}.bunting{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;overflow:hidden;border-top:3px solid #845ef7;pointer-events:none}
+.bunting i{flex:0 0 28px;height:36px;clip-path:polygon(0 0,100% 0,50% 100%);animation:sway 2s ease-in-out infinite alternate;transform-origin:top}
+.bunting i:nth-child(even){animation-delay:-1s}
+.pals{display:flex;justify-content:space-around;padding-top:10px}
+.pal{width:100px;cursor:pointer;animation:hop 2.4s ease-in-out infinite}.pal:last-child{animation-delay:-1.2s}
+.pals svg,.walker svg,.pop svg,teddy svg{width:100%;display:block;overflow:visible}
+.eyes{animation:blink 3.5s infinite;transform-box:fill-box;transform-origin:center}
+.tail{animation:sway 1s ease-in-out infinite alternate;transform-origin:85px 100px}
+.walker{position:fixed;bottom:0;width:70px;z-index:80;cursor:pointer;animation:walk 24s linear infinite}
+.jump svg{animation:spin .7s}
+.gate .gbox{display:block;width:150px;margin:auto;position:relative;font-style:normal}
+.gbox i{display:block;font-style:normal}.gbox .base{height:100px;margin:0 10px;background:linear-gradient(90deg,#f06595 42%,#ffd43b 42% 58%,#f06595 58%)}
+.gbox .lid{height:34px;background:#d6336c;border-radius:6px;position:relative;font-size:54px;line-height:0;transition:1s}
+.gate.lift .lid{transform:translate(90px,-100px) rotate(140deg)}
+.teddy{position:absolute;bottom:46%;z-index:2;left:-200px;width:150px;transition:left 1.8s ease-out}
+.gate.show .teddy{left:calc(50% - 180px);animation:waddle .45s 4}.gate.lift .arm{animation:wave .6s infinite alternate;transform-origin:85px 90px}
+.gate button{animation:wiggle 1.4s infinite}.gate.show button{animation:none}
+.pop{position:absolute;top:6%;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;animation:zoom .8s cubic-bezier(.2,1.8,.4,1) both;font-size:clamp(20px,5vw,42px);color:#c2255c}
+.pop svg{width:clamp(60px,15vw,120px)}
+@keyframes hue{to{background-position:300%}}
+@keyframes sway{from{rotate:-7deg}to{rotate:9deg}}
+@keyframes hop{50%{translate:0 -14px}}
+@keyframes blink{94%{scale:1 .1}}
+@keyframes walk{0%{left:-90px;scale:1 1}49%{scale:1 1}50%{left:100%;scale:-1 1}99%{scale:-1 1}100%{left:-90px}}
+@keyframes spin{50%{transform:translateY(-35px) rotate(180deg)}to{transform:rotate(360deg)}}
+@keyframes waddle{50%{rotate:9deg}}
+@keyframes wave{to{transform:rotate(-20deg)}}
+@keyframes zoom{from{transform:scale(0)}}
+@media(prefers-reduced-motion:reduce){.walker{display:none}.pal,.bunting i,.tail,.button{animation:none}}
+.gate .x{border:0;background:none;outline-offset:6px}.gate .x:focus:not(:focus-visible){outline:0}
+.photo-tools{text-align:center;margin-bottom:24px}.photo-tools p{font-size:13px}
+.portrait{cursor:pointer}.portrait.has-photo b,.portrait.has-photo small{display:none}
+.memory-photo.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+
+/* Handwritten birthday greeting on the gift screen */
+@font-face{font-family:ShifaHand;src:url(assets/handwriting.woff2) format('woff2');font-weight:700;font-display:block}
+.gate.show>h2,.gate.show>p{visibility:hidden}
+.gate .pop{top:4%;flex-direction:column;gap:0;animation:none;font-family:ShifaHand,cursive;font-weight:700;line-height:1.35}
+.gate .pop{bottom:0;justify-content:flex-start;pointer-events:none}
+.pop .script{width:min(94vw,720px);max-height:62vh;overflow:visible;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 4px 10px #c2255c55)}
+.script text{text-anchor:middle;fill:url(#ink);stroke:url(#ink)}
+.script tspan{fill-opacity:0;stroke-opacity:0;stroke-width:1.2;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.1s ease-in-out var(--d) forwards}
+.script path{fill:none;stroke:url(#ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:swoosh 1.2s ease-in-out 4.6s forwards}
+.pop u{position:absolute;text-decoration:none;color:#f59f00;font-size:24px;opacity:0;animation:twinkle 1.6s ease-in-out infinite}
+.pop .cats{display:flex;align-items:center;gap:12px;animation:zoom .8s 5.2s both}
+.pop .cats svg{width:clamp(56px,14vw,100px)}.pop .cats em{font-style:normal;font-size:34px}
+@keyframes draw{1%{stroke-opacity:1}65%{fill-opacity:0}to{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:1}}
+@keyframes swoosh{1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes twinkle{50%{opacity:1;scale:1.6;rotate:40deg}}
+@media(prefers-reduced-motion:reduce){.script tspan,.script path{animation:none;fill-opacity:1;stroke-dashoffset:0;opacity:1}.pop u{display:none}}
+/* clear the stage so the writing sits in the centre without overlapping the gift */
+.gate.lift>button,.gate.lift>.teddy{opacity:0;transition:opacity .4s .2s}
+.gate .pop{top:0;justify-content:center}

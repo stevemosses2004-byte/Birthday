@@ -1,0 +1,182 @@
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;font-style:normal;pointer-events:none}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.tile span{animation:none!important}
+.tile .ic{width:1em;height:1em}
+/* motion: transform and opacity only */
+.button{animation:none!important;transition:translate .2s,scale .15s,background-position .6s}
+.button:hover{translate:0 -2px;background-position:100%}
+:is(.button,.tile,.gift,.envelope,.mem-btns button):active{scale:.94}
+.on.tile,.on .tile{animation:v-pop .5s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*45ms)}
+.menu-grid.on .ic svg>*,.on .menu-grid .ic svg>*{stroke-dasharray:1;animation:v-draw .7s ease backwards;animation-delay:calc(var(--i)*45ms + .2s)}
+.tile:hover .ic,.tile:focus-visible .ic{animation:v-wob .6s}
+.on.zoom,.on.flip,.on.swing,.on.rise-in{animation:v-page .45s cubic-bezier(.2,.8,.2,1) backwards!important}
+.gift{transition:translate .25s,scale .15s}.gift:hover{translate:0 -8px}
+@keyframes v-pop{from{opacity:0;scale:.6;translate:0 20px}}
+@keyframes v-draw{from{stroke-dashoffset:1}}
+@keyframes v-wob{30%{rotate:-14deg;scale:1.15}65%{rotate:10deg}}
+@keyframes v-page{from{opacity:0;translate:0 24px;scale:.98}}
+@keyframes walk{0%{left:0;translate:-90px;scale:1 1}49%{scale:1 1}50%{left:0;translate:100vw;scale:-1 1}99%{scale:-1 1}to{left:0;translate:-90px}}
+.lite .floaties span,.lite .bunting i{animation:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.walker,.rain{display:none}}
+body{background:none!important}body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg,#fff1f6)}
+.tile .ic.cute{width:58px;height:58px;padding:5px;border-radius:50%;background:#fff;box-shadow:0 3px 8px #2410462e;box-sizing:content-box}
+.ic.cute svg{stroke:#3b2730;stroke-width:1.8;fill:none}
+.tile .cute svg>*{animation:none!important;stroke-dasharray:none!important}
+
+/* Shifa's own wallpaper, over each page's colour */
+body::before{background:url("assets/wallpaper.svg") center top/380px repeat,var(--bg,#fff1f6)}
+@media (max-width:600px){body::before{background-size:270px,auto}}
+
+/* Softer background on every page */
+body::before{filter:brightness(.93) saturate(.96)}
+/* Frame around the cake and its button only */
+.cake-frame{box-sizing:border-box;width:min(92%,660px);margin:20px auto;padding:18px 12px 22px;border:6px solid transparent;border-radius:26px;background:linear-gradient(#fffcf7f2,#fff7f3f2) padding-box,linear-gradient(120deg,#c2255c,#f59f00,#0ca678,#1098ad,#7048e8,#c2255c) border-box;box-shadow:0 9px #f3e3e9;text-align:center}
+
+/* Cake page: cake at the top, name centred */
+.paged section.finale.on{padding-top:8px}
+.finale .cake-frame{margin-top:0}
+.finale .ck-stage .candles{bottom:64.7%}
+
+/* Day / night slider */
+.dn{display:flex;align-items:center;gap:4px;flex:none;margin-left:8px;font-size:15px;cursor:pointer}
+.dn input{-webkit-appearance:none;appearance:none;width:52px;height:26px;margin:0;border-radius:999px;background:#8ed8ff;cursor:pointer}
+.dn input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin:0 2px;border-radius:50%;background:#ffd43b;box-shadow:0 1px 4px #0006}
+.dn input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#ffd43b}
+:root[data-theme="night"]{color-scheme:dark}
+:root[data-theme="night"] .dn input{background:#3b3470}
+:root[data-theme="night"] .dn input::-webkit-slider-thumb{background:#e9ecff}
+:root[data-theme="night"] .dn input::-moz-range-thumb{background:#e9ecff}
+:root[data-theme="night"] body{color:#f3eaff}
+:root[data-theme="night"] body::before{background-color:#2a1f4d;filter:brightness(.38) saturate(.8)}
+:root[data-theme="night"] .nav{background:#181130f2!important}
+:root[data-theme="night"] .nav-links a{background:#251b45!important;color:#f7e9ff!important}
+:root[data-theme="night"] .nav .logo{background:linear-gradient(90deg,#ff9ec1,#c5b3ff,#8ee3f5)!important;-webkit-background-clip:text!important;background-clip:text!important}
+:root[data-theme="night"] .cake-frame,:root[data-theme="night"] .game-card,:root[data-theme="night"] .music-card{background:linear-gradient(#211940,#211940) padding-box,linear-gradient(120deg,#c2255c,#f59f00,#0ca678,#1098ad,#7048e8) border-box!important;box-shadow:none!important}
+:root[data-theme="night"] .tile,:root[data-theme="night"] .memory,:root[data-theme="night"] .letter,:root[data-theme="night"] .note,:root[data-theme="night"] .bubble,:root[data-theme="night"] .envelope,:root[data-theme="night"] .hero .pill,:root[data-theme="night"] .unbox .card,:root[data-theme="night"] .reason-card,:root[data-theme="night"] .wish-list>*,:root[data-theme="night"] input:not([type=range]),:root[data-theme="night"] textarea{background:#2b2150!important;color:#f3eaff!important;border-color:#6d5aa8!important}
+:root[data-theme="night"] .tile{box-shadow:0 6px 0 #6d3a75!important}
+:root[data-theme="night"] h1,:root[data-theme="night"] h2,:root[data-theme="night"] h3,:root[data-theme="night"] h2 em,:root[data-theme="night"] p,:root[data-theme="night"] small,:root[data-theme="night"] label:not(.dn),:root[data-theme="night"] .mini-label,:root[data-theme="night"] .heading,:root[data-theme="night"] .letter *,:root[data-theme="night"] .finale>p{color:#f3eaff!important}
+:root[data-theme="night"] .ticker{background:#2b2150!important;color:#ffd6e8!important}
+
+/* Page buttons sit top right, beside the day/night slider */
+.nav{justify-content:flex-end;gap:8px}
+.nav .logo{margin-right:auto}
+.nav .nav-links a:last-child{display:inline-block}
+.dn{margin-left:0}
+@media (max-width:600px){.nav{flex-wrap:wrap;height:auto;padding:8px 3%}.nav .logo{width:100%}.nav-links{gap:5px}.nav .nav-links a{padding:6px 9px}}
+/* Birthday Queen reveal */
+.queen{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;overflow:hidden;text-align:center;background:radial-gradient(circle,#7b2d8e,#240b3d 75%);animation:q-in .5s}
+.queen>*{position:relative}
+.queen .q-rays{position:absolute;width:200vmax;height:200vmax;left:calc(50% - 100vmax);top:calc(50% - 100vmax);background:repeating-conic-gradient(#ffd43b1f 0 7deg,#0000 7deg 18deg);animation:q-spin 40s linear infinite}
+.queen i{position:absolute;font-style:normal;color:#ffe58f;font-size:24px;animation:q-twinkle 2s ease-in-out infinite}
+.q-crown{font-size:clamp(56px,12vh,100px);animation:q-drop 1s cubic-bezier(.2,1.6,.4,1) both}
+.queen svg{width:min(92vw,680px,88vh);overflow:visible;filter:drop-shadow(0 0 14px #ffb70399)}
+.queen text{font:700 108px ShifaHand,cursive;text-anchor:middle;fill:url(#qgold);stroke:url(#qgold)}
+.queen tspan{fill-opacity:0;stroke-width:1.5;stroke-dasharray:420;stroke-dashoffset:420;animation:q-write 1.2s ease-out var(--d) forwards}
+.queen p{margin:0;font:700 clamp(26px,6vw,42px) ShifaHand,cursive;color:#ffd6e8!important;animation:q-in .8s 2.6s both}
+.fc-sky{z-index:1000!important;pointer-events:none}
+@keyframes q-in{from{opacity:0}}
+@keyframes q-drop{from{opacity:0;transform:translateY(-40vh) rotate(-30deg)}}
+@keyframes q-write{60%{fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes q-spin{to{transform:rotate(360deg)}}
+@keyframes q-twinkle{50%{opacity:.2;transform:scale(.5)}}
+@media(prefers-reduced-motion:reduce){.queen *{animation:none!important}.queen tspan{fill-opacity:1;stroke-dashoffset:0}}
+
+.q-hint{position:absolute;z-index:40;transform:translateX(-50%);width:max-content;max-width:210px;padding:10px 16px;border-radius:16px;background:#c2255c;color:#fff;font:600 15px Fredoka,sans-serif;text-align:center;box-shadow:0 6px 18px #0004;animation:q-bob 1.2s ease-in-out infinite}
+.q-hint::before{content:"";position:absolute;bottom:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom-color:#c2255c}
+@keyframes q-bob{50%{margin-top:6px}}
+
+/* Three-line menu */
+.ham{flex:none;width:40px;height:36px;padding:8px;border:0;border-radius:10px;background:#c2255c;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.ham span{display:block;height:3px;border-radius:3px;background:#fff}
+@media (max-width:600px){.nav .logo{width:calc(100% - 52px)}}
+.menu{position:fixed;inset:0;z-index:320;background:#0006}
+.menu[hidden]{display:none}
+.menu-panel{box-sizing:border-box;width:min(82vw,300px);height:100%;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff6fa;color:#4a1a3a;font-family:Fredoka,sans-serif;animation:m-in .3s}
+.menu-panel h3{margin:0 0 4px;font:700 30px ShifaHand,cursive}
+.menu-panel button{border:2px solid #f3b6cf;border-radius:14px;padding:12px;background:#fff;color:#4a1a3a;font:600 15px Fredoka,sans-serif;text-align:left;cursor:pointer}
+.menu-panel .menu-x{align-self:flex-end;border:0;background:none;padding:2px 6px}
+.menu-out{margin:6px 0;text-align:center;font-weight:600}
+:root[data-theme="night"] .menu-panel{background:#1d1438;color:#f3eaff}
+:root[data-theme="night"] .menu-panel button{background:#2b2150;color:#f3eaff;border-color:#6d5aa8}
+:root[data-theme="night"] .menu-panel h3,:root[data-theme="night"] .menu-out{color:#f3eaff!important}
+@keyframes m-in{from{transform:translateX(-100%)}}
+
+/* Corners: menu top left, day/night top right */
+.nav .ham{order:0;width:38px;height:36px;padding:10px 9px;border-radius:12px}
+.nav .ham span{height:2px}
+.nav .logo{order:1}
+.nav .nav-links{order:2;margin:0}
+.nav .dn{order:3;height:36px;gap:5px;margin:0}
+.dn svg{width:17px;height:17px;flex:none;fill:none;stroke:#c2255c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="night"] .dn svg{stroke:#e9ecff}
+@media (max-width:600px){
+ .nav .logo{width:auto;flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;font-size:clamp(15px,4.6vw,22px)}
+ .nav .dn{order:2}
+ .nav .nav-links{order:3;width:100%;justify-content:center}}
+
+/* Cute icons pinned to the far corners, no borders */
+.nav{width:100%;box-sizing:border-box;margin:0;border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0;padding:8px 100px 8px 56px!important;min-height:62px}
+.nav .ham{position:absolute;left:6px;top:13px;width:36px;padding:6px;border:0;background:none;align-items:center;justify-content:center;gap:4px;transition:transform .2s}
+.nav .ham span{width:24px;height:4px;border-radius:9px;background:#ff6f9f}
+.nav .ham span:nth-child(2){width:18px;background:#ffb02e}
+.nav .ham span:nth-child(3){background:#8b6cf0}
+.nav .ham:hover{transform:scale(1.15) rotate(-6deg)}
+.nav .dn{position:absolute;right:8px;top:13px;gap:3px}
+.dn input{width:54px;height:28px;border:0;background:radial-gradient(circle at 72% 35%,#fff 0 4px,#0000 5px),radial-gradient(circle at 84% 62%,#fff 0 5px,#0000 6px),linear-gradient(#7fd0ff,#c9ecff)}
+.dn input::-webkit-slider-thumb{width:24px;height:24px;background:radial-gradient(circle at 36% 42%,#7a4a00 0 1.5px,#0000 2px),radial-gradient(circle at 64% 42%,#7a4a00 0 1.5px,#0000 2px),radial-gradient(ellipse 6px 3px at 50% 66%,#7a4a00 90%,#0000),#ffd84d}
+.dn input::-moz-range-thumb{width:24px;height:24px;background:#ffd84d}
+:root[data-theme="night"] .dn input{background:radial-gradient(circle at 70% 30%,#fff 0 1.5px,#0000 2px),radial-gradient(circle at 85% 60%,#ffe58f 0 2px,#0000 2.5px),radial-gradient(circle at 62% 72%,#fff 0 1px,#0000 1.5px),linear-gradient(#241c5a,#4a3d8f)}
+:root[data-theme="night"] .dn input::-webkit-slider-thumb{background:radial-gradient(circle at 36% 45%,#4a3d8f 0 1.5px,#0000 2px),radial-gradient(circle at 64% 45%,#4a3d8f 0 1.5px,#0000 2px),radial-gradient(circle at 74% 24%,#cfd3f5 0 3px,#0000 3.5px),#f4f5ff}
+:root[data-theme="night"] .dn input::-moz-range-thumb{background:#f4f5ff}
+@media (max-width:600px){.nav{padding:8px 92px 8px 48px!important}.nav .dn svg{width:13px;height:13px}.nav .dn input{width:46px}.nav .nav-links{margin:0 -84px 0 -40px;width:calc(100% + 124px)}}
+
+/* Smaller, evenly spaced top buttons */
+.nav .nav-links{gap:12px}
+.nav .nav-links a{font-size:11px;padding:4px 10px;border-width:1px;line-height:1.4;box-shadow:none}
+.nav .dn{right:12px;top:15px;gap:5px}
+.nav .dn svg{width:13px;height:13px}
+.nav .dn input{width:44px;height:24px}
+.dn input::-webkit-slider-thumb{width:20px;height:20px}
+.dn input::-moz-range-thumb{width:20px;height:20px}
+@media (min-width:601px){.nav{padding-right:130px!important}}
+@media (max-width:600px){.nav{padding-bottom:10px!important;row-gap:10px}.nav .nav-links{gap:8px}.nav .nav-links a{font-size:10.5px;padding:4px 9px}}
+
+/* See-through borders */
+.nav{border-bottom:3px solid #c2255c33!important}
+.menu-panel{border-right:6px solid #c2255c40}
+.menu.right{display:flex;justify-content:flex-end}
+.menu.right[hidden]{display:none}
+.menu.right .menu-panel{border-right:0;border-left:6px solid #7048e840;width:min(70vw,250px);animation:m-in-r .3s}
+.menu.right a{border:2px solid #b9a4ee;border-radius:14px;padding:12px;background:#fff;color:#4a1a3a;font:600 15px Fredoka,sans-serif;text-decoration:none}
+@keyframes m-in-r{from{transform:translateX(100%)}}
+
+/* Night palette: midnight indigo, soft lavender text, gold accents */
+:root[data-theme="night"] body{background-color:#0f0c29!important;color:#ece8ff}
+:root[data-theme="night"] body::before{background:radial-gradient(circle at 20% 15%,#2d2466,#0000 55%),radial-gradient(circle at 85% 80%,#3b1d5e,#0000 55%),#0f0c29!important;filter:none}
+:root[data-theme="night"] .nav{background:#141033f5!important;border-bottom-color:#b9a4ee40!important}
+:root[data-theme="night"] .cake-frame,:root[data-theme="night"] .game-card,:root[data-theme="night"] .music-card,:root[data-theme="night"] .hero,:root[data-theme="night"] .letter,:root[data-theme="night"] .jar-glass,:root[data-theme="night"] .quiz-question,:root[data-theme="night"] .media-note,:root[data-theme="night"] .empty-wishes,:root[data-theme="night"] .lantern-form,:root[data-theme="night"] .wish-form{background:#1b1644!important;border-color:#8b7bd855!important;box-shadow:0 10px 30px #0006!important}
+:root[data-theme="night"] .tile,:root[data-theme="night"] .memory,:root[data-theme="night"] .note,:root[data-theme="night"] .bubble,:root[data-theme="night"] .pill,:root[data-theme="night"] .envelope,:root[data-theme="night"] .env,:root[data-theme="night"] .reason-front,:root[data-theme="night"] .reason-back,:root[data-theme="night"] .wish-note,:root[data-theme="night"] .jar-note,:root[data-theme="night"] .gift-result,:root[data-theme="night"] .magic-message,:root[data-theme="night"] .balloon-message,:root[data-theme="night"] .quiz-options button,:root[data-theme="night"] .quiz-feedback,:root[data-theme="night"] .unbox .card,:root[data-theme="night"] .gallery-grid>*,:root[data-theme="night"] .portrait-inner,:root[data-theme="night"] .toast,:root[data-theme="night"] .sign{background:#251e57!important;color:#ece8ff!important;border-color:#8b7bd866!important}
+:root[data-theme="night"] .tile{box-shadow:0 5px 0 #100c30!important}
+:root[data-theme="night"] .letter-top,:root[data-theme="night"] .ticker{background:#2d2060!important;color:#ffd9ec!important}
+:root[data-theme="night"] .button,:root[data-theme="night"] .quiz-options button:hover:not(:disabled),:root[data-theme="night"] .reset,:root[data-theme="night"] .jar-btn{background:linear-gradient(90deg,#b83280,#6b46c1)!important;color:#fff!important;border-color:#0000!important}
+:root[data-theme="night"] input:not([type=range]),:root[data-theme="night"] textarea{background:#120f30!important;color:#ece8ff!important;border:1px solid #8b7bd8!important}
+:root[data-theme="night"] h1,:root[data-theme="night"] h2,:root[data-theme="night"] h3,:root[data-theme="night"] h2 em,:root[data-theme="night"] .heading h2,:root[data-theme="night"] .letter h2,:root[data-theme="night"] .finale h2{color:#ffd97a!important;-webkit-text-fill-color:#ffd97a}
+:root[data-theme="night"] p,:root[data-theme="night"] small,:root[data-theme="night"] label:not(.dn),:root[data-theme="night"] span.mini-label,:root[data-theme="night"] .heading p,:root[data-theme="night"] .lead,:root[data-theme="night"] .letter p,:root[data-theme="night"] .reason-back p,:root[data-theme="night"] .memory p,:root[data-theme="night"] .jar-note p,:root[data-theme="night"] .wish-note p,:root[data-theme="night"] .tile b,:root[data-theme="night"] .tile span:not(.ic),:root[data-theme="night"] .note *,:root[data-theme="night"] .quiz-question,:root[data-theme="night"] .jar-count,:root[data-theme="night"] .magic-count,:root[data-theme="night"] .reason-progress,:root[data-theme="night"] .lantern-count{color:#ece8ff!important}
+:root[data-theme="night"] .gallery-grid img,:root[data-theme="night"] .video-grid video,:root[data-theme="night"] .tile .ic{filter:brightness(.88)}
+:root[data-theme="night"] .menu-panel{background:#161138!important;color:#ece8ff}
+:root[data-theme="night"] .menu-panel button,:root[data-theme="night"] .menu.right a{background:#251e57!important;color:#ece8ff!important;border-color:#8b7bd8!important}
+
+/* Night: wallpaper words glow softly over the midnight colour */
+:root[data-theme="night"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("assets/wallpaper.svg") center top/380px repeat;filter:brightness(0) invert(84%) sepia(30%) saturate(900%) hue-rotate(215deg);opacity:.2}
+/* Night: buttons that were hard to see */
+:root[data-theme="night"] .mem-btns button,:root[data-theme="night"] .reset,:root[data-theme="night"] .menu-x,:root[data-theme="night"] .lightbox-close{background:#3a2d78!important;color:#fff!important;border:1.5px solid #c5b3ff!important;opacity:1}
+:root[data-theme="night"] .button,:root[data-theme="night"] .pager a{border:1.5px solid #e2d6ff!important}
+:root[data-theme="night"] .nav-links a{border:1.5px solid #c5b3ff!important}
+/* The first gift screen stays light, so its words stay dark */
+:root[data-theme="night"] .gate h2{color:#2b1055!important;-webkit-text-fill-color:#2b1055}
+:root[data-theme="night"] .gate p{color:#522b72!important}
+.q-hint{max-width:200px}
+
+/* Home: no solid panel over the wallpaper */
+.hero,#top,:root[data-theme="night"] .hero,:root[data-theme="night"] #top{background:transparent!important;box-shadow:none!important}
+:root[data-theme="night"] body::after{opacity:.3}

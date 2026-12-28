@@ -1,0 +1,5 @@
+Add your personal media files to this folder using the exact filenames listed in the main README.txt:
+memory1.jpg through memory6.jpg
+birthday-song.mp3
+memory-video1.mp4 and memory-video2.mp4
+Optional: video-poster1.jpg and video-poster2.jpg

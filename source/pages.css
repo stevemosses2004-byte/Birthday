@@ -1,0 +1,36 @@
+.paged>header:not(.on),.paged>section:not(.on){display:none!important}
+.paged section.on{background:transparent;min-height:70vh}.paged .pals,.paged .walker{display:none}
+.menu-grid{grid-column:1/-1;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;padding:20px 0;position:relative;z-index:3}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:28px;background:#fff;box-shadow:0 6px 0 #f783ac;color:#a61e4d;font:600 16px Fredoka,sans-serif;text-decoration:none;transition:.2s}
+.tile span{font-size:40px;animation:jig 2s ease-in-out infinite}.tile:nth-child(even) span{animation-delay:-1s}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px) rotate(-3deg) scale(1.05)}.tile:active{transform:scale(.92)}
+.button,.reset,.gift,.quiz-options button{border-radius:999px!important;transition:transform .2s cubic-bezier(.3,2.5,.5,1)}
+.button:hover,.reset:hover,.gift:hover,.quiz-options button:hover{transform:scale(1.08) rotate(-2deg)}.button:active,.reset:active,.gift:active{transform:scale(.9)}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px 12px 100px;position:relative;z-index:2}.pager a{text-decoration:none}
+.buddy{position:fixed;left:10px;bottom:10px;z-index:110;font-size:54px;background:none;border:0;cursor:pointer;animation:jig 1.6s ease-in-out infinite}
+.rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.rain i{position:absolute;top:-40px;font-style:normal;font-size:24px;opacity:.7;animation:drop 9s linear infinite}
+.paged>header,.paged>section{position:relative;z-index:1}
+.flash{position:fixed;inset:0;display:grid;place-items:center;font-size:120px;pointer-events:none;z-index:200;opacity:0}.flash.go{animation:flash .8s}
+.on.zoom{animation:pz .7s}.on.flip{animation:pf .8s}.on.swing{animation:ps .9s}.on.rise-in{animation:pr .7s}
+@keyframes pz{from{opacity:0;scale:.5}70%{scale:1.04}}
+@keyframes pf{from{opacity:0;transform:perspective(900px) rotateY(70deg)}}
+@keyframes ps{from{opacity:0;rotate:-8deg;translate:-60px}60%{rotate:2deg}}
+@keyframes pr{from{opacity:0;translate:0 120px}}
+@keyframes jig{50%{rotate:10deg;translate:0 -6px}}
+@keyframes drop{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes flash{30%{opacity:1;scale:1.3}to{opacity:0;scale:2.2;rotate:25deg}}
+@media(prefers-reduced-motion:reduce){.rain,.flash{display:none}.on,.tile span,.buddy{animation:none!important}}
+.special{text-align:center}.momo{width:170px;max-width:60%;animation:jig 2s ease-in-out infinite}
+.hand{animation:wv .5s ease-in-out infinite alternate;transform-origin:98px 136px}@keyframes wv{to{transform:rotate(-22deg)}}
+.bubble{background:#fff0f6;border:3px solid #f783ac;border-radius:24px;padding:16px;font:600 18px Fredoka,sans-serif;animation:pz .8s}
+.env{font-size:80px;background:none;border:0;cursor:pointer;animation:jig 1.2s ease-in-out infinite;color:#a61e4d}.env[hidden]{display:none}.env b{display:block;font-size:17px}
+.note{text-align:left;background:#fffdf3;border-radius:20px;padding:22px;font-size:18px;line-height:1.7;box-shadow:0 8px 30px #c2255c33}
+.note>*{animation:pr .9s both}
+#final{text-align:center}.mochi{width:170px;margin:auto;animation:jig 1.8s ease-in-out infinite}.mochi svg{width:100%;overflow:visible}
+.mochi .arm{transform-origin:86px 112px;animation:wave .5s ease-in-out infinite alternate}
+.bubble{background:#fff0f6;border:3px solid #f783ac;border-radius:24px;padding:14px;font:600 18px Fredoka,sans-serif}
+.note{background:repeating-linear-gradient(#fffdf5 0 31px,#ffe3ef 31px 32px);border-radius:18px;padding:20px;line-height:32px;text-align:left;animation:pz .8s}.note[hidden]{display:none}
+.sky{position:relative;overflow:hidden;min-height:70vh;max-width:900px;margin:auto;padding:24px;border-radius:32px;text-align:center;color:#fff;cursor:pointer;background:radial-gradient(circle at 80% 15%,#fff3bf 0 28px,#fff3bf44 29px 55px,transparent 56px),linear-gradient(#14103a,#43307a 60%,#a8487f);box-shadow:0 12px 40px #2b1b5a66}
+.sky h2,.sky .wish{position:relative;z-index:1;text-shadow:0 2px 10px #000a}.sky h2{margin-top:70px;font:600 34px Fredoka,sans-serif}.sky .wish{font:600 20px Fredoka,sans-serif}
+.lantern{position:absolute;bottom:-90px;width:46px;height:60px;border-radius:45% 45% 25% 25%;background:radial-gradient(circle at 50% 80%,#fff8c5,#ffa94d 55%,#e8590c);box-shadow:0 0 28px 8px #ffa94d99;animation:float 7s ease-in forwards}
+@keyframes float{50%{translate:20px -38vh}to{translate:-10px -90vh;opacity:0;scale:.5}}

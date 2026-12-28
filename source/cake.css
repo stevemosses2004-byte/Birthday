@@ -1,0 +1,34 @@
+.finale .cake{font-size:inherit;animation:none;transform:none;filter:none}
+.ck-stage{position:relative;width:min(520px,100%);margin:0 auto;overflow:hidden}
+.ck-stage svg{display:block;width:100%}
+.ck-stage .candles{position:absolute;left:21.2%;width:34.6%;bottom:56.4%;gap:min(12px,1.8vw)}
+.ck-stage .candle{margin:0;flex:none}
+.ck-name{font:700 36px ShifaHand,Fredoka,cursive;fill:#9c36b5}
+.ck-hole,.ck-cut{opacity:0}
+.ck-cut{fill:none;stroke:#8a2f55;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}
+.ck-teddy,.ck-knife{transform:translateX(230px);transition:transform 1.5s ease-out}
+.walk .ck-teddy,.walk .ck-knife{transform:none}
+.walk .ck-teddy>g{animation:none}
+.walk .ck-teddy{animation:ck-hop .37s 4}
+.chop .ck-knife{animation:ck-chop .75s 2 ease-in-out}
+.chop .ck-cut{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s .25s}
+.lift .ck-hole{opacity:1}
+.lift .ck-piece{transform:translate(14px,-58px);transition:transform 1s cubic-bezier(.3,1.6,.5,1)}
+.lift .ck-cut{opacity:0}
+.ck-eyes{transform-box:fill-box;transform-origin:center;animation:ck-blink 3s infinite}
+@keyframes ck-hop{50%{translate:0 -14px}}
+@keyframes ck-chop{35%{transform:translate(2px,-36px)}70%{transform:translate(0,100px)}}
+@keyframes ck-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.ck-go{margin:12px 6px}
+.ck-serve{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;overflow:hidden;background:radial-gradient(circle,#7b4bb5,#2b1645 75%);color:#fff}
+.ck-serve[hidden]{display:none}
+.ck-serve h3{font:700 clamp(30px,7vw,52px)/1.1 ShifaHand,Fredoka,cursive;margin:0}
+.ck-serve svg{width:min(380px,90vw,55vh);animation:ck-come 1.1s cubic-bezier(.2,1.4,.4,1)}
+.ck-serve h3,.ck-serve p,.ck-serve div:last-child,.ck-serve svg{position:relative}
+.ck-serve p{margin:0;font-weight:800;min-height:1.5em}
+.ck-rays{position:absolute;width:200vmax;height:200vmax;left:calc(50% - 100vmax);top:calc(50% - 100vmax);background:repeating-conic-gradient(#ffe06622 0 8deg,#0000 8deg 20deg);animation:ck-spin 30s linear infinite}
+.ck-serve i{position:absolute;font-style:normal;animation:ck-twinkle 2s infinite}
+@keyframes ck-come{from{transform:scale(.1) translateY(60%) rotate(-25deg);opacity:0}}
+@keyframes ck-spin{to{transform:rotate(360deg)}}
+@keyframes ck-twinkle{50%{opacity:.15;transform:scale(.5) translateY(-18px)}}
+@media(prefers-reduced-motion:reduce){.ck-stage *,.ck-serve *{animation:none!important;transition:none!important}}
